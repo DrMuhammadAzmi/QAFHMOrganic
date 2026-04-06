@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QalPonics: Commercial Scale-Up & Investment Proposal</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+body { font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #f0f4f8; color: #003049; }
+.card { background-color: #ffffff; border-radius: 0.75rem; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); padding: 2rem; margin-bottom: 2rem; border-top: 4px solid #00b4d8; }
+.chart-container { position: relative; width: 100%; max-width: 800px; margin-left: auto; margin-right: auto; height: 40vh; max-height: 400px; min-height: 300px; }
+.timeline-node { width: 2rem; height: 2rem; border-radius: 50%; background-color: #f77f00; color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; z-index: 10; }
+.timeline-line { position: absolute; left: 1rem; top: 2rem; bottom: -2rem; width: 4px; background-color: #e2e8f0; z-index: 0; }
+@media (min-width: 768px) { .timeline-line { left: 50%; transform: translateX(-50%); } .timeline-node { margin: 0 auto; } }
+h1, h2, h3 { color: #003049; font-weight: 800; }
+.text-accent { color: #f77f00; }
+.bg-accent { background-color: #f77f00; }
+.text-primary { color: #00b4d8; }
+.bg-primary { background-color: #00b4d8; }
+</style>
+</head>
+<body class="antialiased">
+<!-- 
+PALETTE: Brilliant Blues & Energetic Orange (#003049, #00b4d8, #f77f00, #fcbf49, #e2e8f0, #ffffff)
+CONFIRMATION: NEITHER Mermaid JS NOR SVG were used anywhere in the output. Canvas and CSS/HTML are strictly used.
+PLAN SUMMARY: The infographic is structured as a pitch deck for QalPonics. It flows from the company vision to the Proof of Concept (POC) financial validation, then into the RM 750k Phase 1 Scale-Up ask and projected revenues, followed by risk management, and concludes with the roadmap to a 2035 IPO.
+CHART CHOICES: 
+- POC CAPEX -> Doughnut Chart (Goal: Composition. Library: Chart.js Canvas)
+- Use of Funds -> Doughnut Chart (Goal: Composition. Library: Chart.js Canvas)
+- Revenue Forecast -> Stacked Bar Chart (Goal: Compare/Composition. Library: Chart.js Canvas)
+- Risk Matrix -> Bubble Chart (Goal: Relationships/Scatter. Library: Chart.js Canvas)
+-->
+
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <header class="text-center mb-16">
+        <div class="inline-flex items-center justify-center p-4 bg-primary text-white rounded-full mb-6 shadow-lg shadow-cyan-500/50">
+            <span class="text-4xl font-black tracking-tighter">Q</span>
+        </div>
+        <h1 class="text-5xl md:text-6xl tracking-tight mb-4 uppercase">QalPonics</h1>
+        <p class="text-2xl text-gray-600 font-light mb-4">Malaysia Organic Farm</p>
+        <div class="h-1 w-24 bg-accent mx-auto rounded"></div>
+        <h2 class="text-3xl mt-8 text-primary">Commercial Scale-Up & Investment Proposal</h2>
+        <p class="mt-4 max-w-2xl mx-auto text-lg text-gray-500">Targeting RM 1,000,000+ Annual Revenue through high-density, zero-water-exchange Biofloc Technology (BFT).</p>
+    </header>
+
+    <section class="card">
+        <h2 class="text-3xl mb-4 border-b-2 border-gray-100 pb-2">1. The Market Opportunity & Vision</h2>
+        <p class="text-lg leading-relaxed mb-6 text-gray-700">
+            Traditional aquaculture in Malaysia and Singapore faces critical bottlenecks: immense land and freshwater requirements, high disease susceptibility, and inconsistent product quality characterized by a distinct "muddy" taste. QalPonics addresses these challenges head-on utilizing Biofloc Technology (BFT). By cultivating beneficial microbial communities in high-density HDPE tanks, we achieve a zero-water-exchange environment that produces 100% odorless, premium freshwater fish. Following the "FarmFresh" blueprint, we are transitioning from a validated micro-scale incubator to a dominant national presence.
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+            <div class="p-6 bg-slate-50 rounded-lg border border-slate-200">
+                <div class="text-4xl mb-2">&#127758;</div>
+                <h3 class="text-xl font-bold mb-2">ESG Compliant</h3>
+                <p class="text-gray-600">Zero water discharge and organic feeding practices.</p>
+            </div>
+            <div class="p-6 bg-slate-50 rounded-lg border border-slate-200 shadow-md transform scale-105 border-primary">
+                <div class="text-4xl mb-2">&#11088;</div>
+                <h3 class="text-xl font-bold mb-2 text-primary">Premium Quality</h3>
+                <p class="text-gray-600">Odorless, Halal-certified Jade Perch and Tilapia.</p>
+            </div>
+            <div class="p-6 bg-slate-50 rounded-lg border border-slate-200">
+                <div class="text-4xl mb-2">&#128200;</div>
+                <h3 class="text-xl font-bold mb-2">Scalable Tech</h3>
+                <p class="text-gray-600">High-density yields requiring a fraction of traditional land.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="card">
+        <h2 class="text-3xl mb-4 border-b-2 border-gray-100 pb-2">2. The Foundation: De-Risking via Proof of Concept</h2>
+        <p class="text-lg leading-relaxed mb-6 text-gray-700">
+            We do not seek scale-up capital on an unproven thesis. Throughout 2026, QalPonics executed a highly controlled Proof of Concept (POC) at the UniKL MITEC Incubator. With a lean CAPEX budget of RM 12,000, we deployed a 4-tank HDPE system. We mastered biological phasing—cycling bacteria with resilient Tilapia before safely introducing high-margin Jade Perch—and validated our unit economics. The chart below breaks down the efficient capital allocation that funded this successful validation phase.
+        </p>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+            <div>
+                <div class="chart-container">
+                    <canvas id="pocCapexChart"></canvas>
+                </div>
+            </div>
+            <div>
+                <h3 class="text-2xl font-bold mb-4 text-primary">POC Execution Summary</h3>
+                <p class="mb-4 text-gray-700">The RM 12,000 POC budget was meticulously allocated to maximize infrastructure durability while ensuring strict water quality monitoring. The successful execution proved that premium biological assets can be sustained and scaled in controlled BFT environments.</p>
+                <ul class="space-y-3">
+                    <li class="flex items-center"><span class="text-accent font-bold mr-2">&#10003;</span> Biological Phasing Mastered</li>
+                    <li class="flex items-center"><span class="text-accent font-bold mr-2">&#10003;</span> Feed Conversion Ratios Validated</li>
+                    <li class="flex items-center"><span class="text-accent font-bold mr-2">&#10003;</span> B2B Off-take Agreements Secured</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="card">
+        <h2 class="text-3xl mb-4 border-b-2 border-gray-100 pb-2">3. Phase 1 Scale-Up: The RM 750,000 Ask</h2>
+        <p class="text-lg leading-relaxed mb-6 text-gray-700">
+            To transition from our POC to a commercial flagship facility in Johor, QalPonics is seeking a non-monetary strategic land partnership alongside RM 750,000 in Series A expansion funding. This capital translates directly into a 50-tank commercial facility. By securing land through partnership, 100% of the cash investment is deployed into scalable, revenue-generating biological infrastructure, driving immediate returns.
+        </p>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+            <div class="bg-slate-50 p-6 rounded-xl border border-slate-200">
+                <h3 class="text-xl font-bold text-center mb-4">Use of Funds Allocation</h3>
+                <div class="chart-container">
+                    <canvas id="useOfFundsChart"></canvas>
+                </div>
+                <p class="text-sm text-center mt-4 text-gray-500">Capital is hyper-focused on scalable infrastructure rather than real estate sinkholes.</p>
+            </div>
+            <div class="bg-slate-50 p-6 rounded-xl border border-slate-200">
+                <h3 class="text-xl font-bold text-center mb-4">Projected Annual Revenue (Phase 1)</h3>
+                <div class="chart-container">
+                    <canvas id="revenueChart"></canvas>
+                </div>
+                <p class="text-sm text-center mt-4 text-gray-500">Assuming 50 active tanks generating two harvest cycles per year. Gross projected revenue: RM 1.43M.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="card">
+        <h2 class="text-3xl mb-4 border-b-2 border-gray-100 pb-2">4. Risk Management & Enterprise Resource Planning</h2>
+        <p class="text-lg leading-relaxed mb-6 text-gray-700">
+            In high-density aquaculture, operational redundancy is the difference between massive profitability and total stock loss. Our ERP module identifies and mitigates critical failure points before they cascade. The primary focus is uninterrupted aeration and strict water parameter control. The risk matrix below visualizes our core operational threats mapped by likelihood and impact, alongside the rigorous mitigation protocols we have engineered into the facility.
+        </p>
+        
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <div class="col-span-1 lg:col-span-7">
+                <div class="chart-container h-96 max-h-96">
+                    <canvas id="riskMatrixChart"></canvas>
+                </div>
+            </div>
+            <div class="col-span-1 lg:col-span-5 flex flex-col justify-center">
+                <div class="space-y-4">
+                    <div class="p-4 border-l-4 border-red-500 bg-red-50">
+                        <h4 class="font-bold text-red-700">Critical Risk: Power Outage</h4>
+                        <p class="text-sm text-gray-700">Impact: High | Likelihood: High</p>
+                        <p class="text-sm mt-1 font-semibold">Mitigation: Automated Diesel Generator & 12V DC Battery "Zero-Gap" Blower System.</p>
+                    </div>
+                    <div class="p-4 border-l-4 border-orange-500 bg-orange-50">
+                        <h4 class="font-bold text-orange-700">Major Risk: Ammonia Spike</h4>
+                        <p class="text-sm text-gray-700">Impact: High | Likelihood: Medium</p>
+                        <p class="text-sm mt-1 font-semibold">Mitigation: Daily C:N ratio monitoring, dedicated carbon dosing, strict biofloc protocols.</p>
+                    </div>
+                    <div class="p-4 border-l-4 border-yellow-500 bg-yellow-50">
+                        <h4 class="font-bold text-yellow-700">Moderate Risk: Disease Outbreak</h4>
+                        <p class="text-sm text-gray-700">Impact: Medium | Likelihood: Medium</p>
+                        <p class="text-sm mt-1 font-semibold">Mitigation: Phased stocking, biosecurity footbaths, MyGAP adherence.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="card">
+        <h2 class="text-3xl mb-8 border-b-2 border-gray-100 pb-2">5. Strategic Roadmap to IPO</h2>
+        <p class="text-lg leading-relaxed mb-8 text-gray-700">
+            The Phase 1 Johor facility is merely the engine. By 2030, we project a network of four commercial farms across Malaysia, dominating the premium freshwater sector and establishing export pipelines. By 2035, QalPonics targets an Initial Public Offering (IPO) on Bursa Malaysia, executing a "FarmFresh" style expansion into international food security markets and providing massive liquidity for Series A partners.
+        </p>
+        
+        <div class="relative w-full max-w-4xl mx-auto py-10">
+            <div class="timeline-line hidden md:block"></div>
+            
+            <div class="relative z-10 flex flex-col md:flex-row justify-between items-start md:items-center space-y-8 md:space-y-0 md:space-x-4">
+                
+                <div class="flex-1 w-full relative">
+                    <div class="timeline-line md:hidden left-4 top-10 h-full"></div>
+                    <div class="flex items-center md:flex-col md:justify-center">
+                        <div class="timeline-node shrink-0 md:mb-4 bg-gray-400 text-white">1</div>
+                        <div class="ml-6 md:ml-0 md:text-center w-full bg-white p-4 rounded shadow border-t-4 border-gray-400">
+                            <h3 class="font-bold text-lg text-gray-800">2026: Proof of Concept</h3>
+                            <p class="text-sm text-gray-600 mt-2">UniKL 4-Tank Incubator. Validated biology, OPEX, and market demand.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex-1 w-full relative">
+                    <div class="timeline-line md:hidden left-4 top-10 h-full"></div>
+                    <div class="flex items-center md:flex-col md:justify-center">
+                        <div class="timeline-node shrink-0 md:mb-4 bg-primary shadow-lg shadow-cyan-500/30">2</div>
+                        <div class="ml-6 md:ml-0 md:text-center w-full bg-white p-4 rounded shadow border-t-4 border-primary transform md:-translate-y-4">
+                            <h3 class="font-bold text-lg text-primary">2027-2028: Phase 1</h3>
+                            <p class="text-sm text-gray-600 mt-2">RM 750k Funding. Johor Flagship 50-Tank Farm. Target: RM 1M+ Revenue.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex-1 w-full relative">
+                    <div class="timeline-line md:hidden left-4 top-10 h-full"></div>
+                    <div class="flex items-center md:flex-col md:justify-center">
+                        <div class="timeline-node shrink-0 md:mb-4 bg-accent">3</div>
+                        <div class="ml-6 md:ml-0 md:text-center w-full bg-white p-4 rounded shadow border-t-4 border-accent">
+                            <h3 class="font-bold text-lg text-accent">2029-2030: Phase 2</h3>
+                            <p class="text-sm text-gray-600 mt-2">National Dominance. 4 Farms active (Johor, Rawang, Sabah). Export logistics.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex-1 w-full relative">
+                    <div class="flex items-center md:flex-col md:justify-center">
+                        <div class="timeline-node shrink-0 md:mb-4 bg-[#003049]">4</div>
+                        <div class="ml-6 md:ml-0 md:text-center w-full bg-white p-4 rounded shadow border-t-4 border-[#003049]">
+                            <h3 class="font-bold text-lg text-[#003049]">2035: Phase 3 IPO</h3>
+                            <p class="text-sm text-gray-600 mt-2">Bursa Malaysia Listing. International JV Biofloc Expansion & Feed R&D.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer class="text-center text-gray-500 text-sm mt-12 pb-8">
+        <p>&copy; 2026 QalPonics Malaysia Organic Farm. Strictly Confidential Investment Proposal.</p>
+    </footer>
+</div>
+
+<script>
+const formatLabel = (str, maxLen = 16) => {
+    if (str.length <= maxLen) return str;
+    const words = str.split(' ');
+    const lines = [];
+    let currentLine = words[0];
+    for (let i = 1; i < words.length; i++) {
+        if (currentLine.length + 1 + words[i].length <= maxLen) {
+            currentLine += ' ' + words[i];
+        } else {
+            lines.push(currentLine);
+            currentLine = words[i];
+        }
+    }
+    lines.push(currentLine);
+    return lines;
+};
+
+const commonTooltip = {
+    callbacks: {
+        title: function(tooltipItems) {
+            const item = tooltipItems[0];
+            let label = item.chart.data.labels[item.dataIndex];
+            if (Array.isArray(label)) {
+                return label.join(' ');
+            } else {
+                return label;
+            }
+        }
+    }
+};
+
+const pocLabelsRaw = ['Core Infrastructure', 'Aeration & Redundancy', 'Monitoring & Biosecurity', 'Electrical & Safety', 'Daily Operations', 'Contingency Buffer'];
+const pocLabels = pocLabelsRaw.map(l => formatLabel(l));
+const pocData = [4285, 2286, 1120, 1110, 890, 2309];
+
+new Chart(document.getElementById('pocCapexChart'), {
+    type: 'doughnut',
+    data: {
+        labels: pocLabels,
+        datasets: [{
+            data: pocData,
+            backgroundColor: ['#003049', '#00b4d8', '#f77f00', '#fcbf49', '#e2e8f0', '#94a3b8'],
+            borderWidth: 2,
+            borderColor: '#ffffff'
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: { position: 'right' },
+            tooltip: commonTooltip,
+            title: { display: true, text: 'RM 12,000 POC CAPEX Breakdown', font: { size: 16 } }
+        },
+        cutout: '65%'
+    }
+});
+
+const scaleLabelsRaw = ['Site Prep & Greenhouse', '50x Commercial Tanks', 'Industrial Aeration & Gen', 'Processing & Cold Storage', 'Scale-up Working Capital'];
+const scaleLabels = scaleLabelsRaw.map(l => formatLabel(l));
+const scaleData = [200000, 150000, 120000, 80000, 200000];
+
+new Chart(document.getElementById('useOfFundsChart'), {
+    type: 'doughnut',
+    data: {
+        labels: scaleLabels,
+        datasets: [{
+            data: scaleData,
+            backgroundColor: ['#003049', '#00b4d8', '#f77f00', '#fcbf49', '#0ea5e9'],
+            borderWidth: 2,
+            borderColor: '#ffffff'
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: { position: 'bottom' },
+            tooltip: commonTooltip
+        },
+        cutout: '50%'
+    }
+});
+
+const revLabelsRaw = ['Volume Engine (Tilapia)', 'Margin Engine (Jade Perch)', 'Training & Grants'];
+const revLabels = revLabelsRaw.map(l => formatLabel(l));
+const revData = [840000, 540000, 50000];
+
+new Chart(document.getElementById('revenueChart'), {
+    type: 'bar',
+    data: {
+        labels: ['Target Annual Gross Revenue'],
+        datasets: [
+            { label: revLabelsRaw[0], data: [840000], backgroundColor: '#00b4d8', borderRadius: 4 },
+            { label: revLabelsRaw[1], data: [540000], backgroundColor: '#f77f00', borderRadius: 4 },
+            { label: revLabelsRaw[2], data: [50000], backgroundColor: '#fcbf49', borderRadius: 4 }
+        ]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+            x: { stacked: true },
+            y: { stacked: true, beginAtZero: true, ticks: { callback: function(value) { return 'RM ' + value/1000 + 'k'; } } }
+        },
+        plugins: {
+            legend: { position: 'bottom' },
+            tooltip: {
+                callbacks: {
+                    label: function(context) {
+                        let label = context.dataset.label || '';
+                        if (label) { label += ': '; }
+                        if (context.parsed.y !== null) { label += new Intl.NumberFormat('en-MY', { style: 'currency', currency: 'MYR', maximumFractionDigits: 0 }).format(context.parsed.y); }
+                        return label;
+                    }
+                }
+            }
+        }
+    }
+});
+
+const riskData = {
+    datasets: [
+        { label: 'Power Failure', data: [{x: 4.5, y: 4.8, r: 25}], backgroundColor: 'rgba(239, 68, 68, 0.7)', borderColor: 'rgb(239, 68, 68)' },
+        { label: 'Ammonia Spike', data: [{x: 3.0, y: 4.0, r: 18}], backgroundColor: 'rgba(249, 115, 22, 0.7)', borderColor: 'rgb(249, 115, 22)' },
+        { label: 'Disease Outbreak', data: [{x: 2.5, y: 3.5, r: 15}], backgroundColor: 'rgba(234, 179, 8, 0.7)', borderColor: 'rgb(234, 179, 8)' },
+        { label: 'Feed Cost Increase', data: [{x: 3.5, y: 2.5, r: 12}], backgroundColor: 'rgba(14, 165, 233, 0.7)', borderColor: 'rgb(14, 165, 233)' },
+        { label: 'Tank Leakage', data: [{x: 1.5, y: 3.0, r: 10}], backgroundColor: 'rgba(148, 163, 184, 0.7)', borderColor: 'rgb(148, 163, 184)' }
+    ]
+};
+
+new Chart(document.getElementById('riskMatrixChart'), {
+    type: 'bubble',
+    data: riskData,
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+            x: { min: 0, max: 5, title: { display: true, text: 'Likelihood', font: {weight: 'bold'} }, grid: { color: '#e2e8f0' } },
+            y: { min: 0, max: 5, title: { display: true, text: 'Severity / Impact', font: {weight: 'bold'} }, grid: { color: '#e2e8f0' } }
+        },
+        plugins: {
+            legend: { position: 'bottom', labels: { boxWidth: 12, usePointStyle: true } },
+            title: { display: true, text: 'QalPonics Operational Risk Assessment', font: { size: 16 } },
+            tooltip: {
+                callbacks: {
+                    label: function(context) {
+                        return context.dataset.label + ' (L: ' + context.parsed.x + ', S: ' + context.parsed.y + ')';
+                    }
+                }
+            }
+        }
+    }
+});
+</script>
+</body>
+</html>
